@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FDE8EE" />
+  <meta name="description" content="3:00 AM • 4 months • always. A little letter for Ammu." />
+
+  <title>For Ammu ♡</title>
+
+  <!-- Open Graph / Social Sharing (swap og:image to your full Render URL after deploy for WhatsApp/Instagram previews) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="For Ammu ♡" />
+  <meta property="og:description" content="3:00 AM • 4 months • always. A little letter just for you." />
+  <meta property="og:image" content="./assets/us.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="For Ammu ♡" />
+  <meta name="twitter:description" content="3:00 AM • 4 months • always. A little letter just for you." />
+  <meta name="twitter:image" content="./assets/us.jpg" />
+
+  <!-- Minimal Inline Heart Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%239E1B32' d='M32 56S8 41.2 8 22.8C8 14.8 14.2 9 21.8 9c4.6 0 8.5 2.4 10.2 6.1C33.7 11.4 37.6 9 42.2 9 49.8 9 56 14.8 56 22.8 56 41.2 32 56 32 56Z'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts Preconnect & Clean Preload -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <span class="bokeh bokeh-1"></span>
+    <span class="bokeh bokeh-2"></span>
+    <span class="bokeh bokeh-3"></span>
+    <span class="bokeh bokeh-4"></span>
+    <div class="paper-grain"></div>
+  </div>
+
+  <!-- Main Envelope Stage -->
+  <main class="stage" id="stage">
+    <header class="stage-header">
+      <p class="eyebrow">3:00 AM • 4 MONTHS • ALWAYS</p>
+      <h1 class="hero-title">For Ammu</h1>
+    </header>
+
+    <section class="envelope-scene" aria-label="Sealed anniversary envelope">
+      <div class="envelope-shadow" aria-hidden="true"></div>
+
+      <div class="envelope-tilt" id="envelopeTilt">
+        <div class="envelope-float">
+          <div class="envelope" id="envelope">
+            <!-- Back inner lining of the envelope -->
+            <div class="env-back" aria-hidden="true">
+              <div class="env-back-lining"></div>
+            </div>
+
+            <!-- Rising letter sheet preview inside the pocket -->
+            <div class="env-letter-preview" aria-hidden="true">
+              <div class="preview-inner">
+                <span class="preview-stamp">3:00 AM • 4 MONTHS • ALWAYS</span>
+                <span class="preview-divider">
+                  <svg viewBox="0 0 18 16" fill="currentColor">
+                    <path d="M9 14.8S1.6 10.2 1.6 5.1C1.6 2.8 3.4 1 5.6 1c1.4 0 2.7.8 3.4 2 .7-1.2 2-2 3.4-2 2.2 0 4 1.8 4 4.1 0 5.1-7.4 9.7-7.4 9.7Z" />
+                  </svg>
+                </span>
+                <span class="preview-greeting">hey ammu,</span>
+                <span class="preview-line w-92"></span>
+                <span class="preview-line w-86"></span>
+                <span class="preview-line w-95"></span>
+                <span class="preview-line w-74"></span>
+              </div>
+            </div>
+
+            <!-- Front folded pocket (left, right, bottom flaps with delicate stitching) -->
+            <div class="env-front" aria-hidden="true">
+              <svg class="env-front-svg" viewBox="0 0 440 296" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="envLeftGrad" x1="0%" y1="0%" x2="100%" y2="85%">
+                    <stop offset="0%" stop-color="#E794A9" />
+                    <stop offset="100%" stop-color="#DC8299" />
+                  </linearGradient>
+                  <linearGradient id="envRightGrad" x1="100%" y1="0%" x2="0%" y2="85%">
+                    <stop offset="0%" stop-color="#E997AC" />
+                    <stop offset="100%" stop-color="#DA8097" />
+                  </linearGradient>
+                  <linearGradient id="envBottomGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#EFABBC" />
+                    <stop offset="62%" stop-color="#E89BAE" />
+                    <stop offset="100%" stop-color="#E28FA4" />
+                  </linearGradient>
+                  <filter id="foldSoftShadow" x="-10%" y="-12%" width="120%" height="130%">
+                    <feDropShadow dx="0" dy="-2" stdDeviation="4.5" flood-color="#8A344D" flood-opacity="0.18" />
+                  </filter>
+                </defs>
+
+                <!-- Left flap -->
+                <path d="M0,0 L226,154 L0,296 Z" fill="url(#envLeftGrad)" />
+
+                <!-- Right flap -->
+                <path d="M440,0 L214,154 L440,296 Z" fill="url(#envRightGrad)" />
+
+                <!-- Bottom flap -->
+                <path
+                  d="M0,296 L440,296 L236,133 Q220,121 204,133 Z"
+                  fill="url(#envBottomGrad)"
+                  filter="url(#foldSoftShadow)"
+                />
+                <!-- Subtle top bevel highlight on bottom flap -->
+                <path
+                  d="M6,292 L205,137 Q220,126 235,137 L434,292"
+                  fill="none"
+                  stroke="rgba(255,248,250,0.5)"
+                  stroke-width="1.2"
+                />
+                <!-- Delicate stitched border along bottom flap -->
+                <path
+                  d="M18,284 L209,145 Q220,137 231,145 L422,284"
+                  fill="none"
+                  stroke="rgba(255,244,247,0.52)"
+                  stroke-width="1"
+                  stroke-dasharray="3.5 4.5"
+                />
+              </svg>
+            </div>
+
+            <!-- Soft shadow cast by closed top flap onto front pocket -->
+            <div class="env-flap-shadow" aria-hidden="true">
+              <svg viewBox="0 0 440 190" preserveAspectRatio="none">
+                <defs>
+                  <filter id="topFlapDrop" x="-10%" y="-10%" width="120%" height="130%">
+                    <feGaussianBlur stdDeviation="5.5" />
+                  </filter>
+                </defs>
+                <path
+                  d="M16,18 L205,168 Q220,180 235,168 L424,18 Z"
+                  fill="rgba(116, 36, 58, 0.22)"
+                  filter="url(#topFlapDrop)"
+                />
+              </svg>
+            </div>
+
+            <!-- 3D Top Triangular Flap -->
+            <div class="env-flap-pivot" id="envFlapPivot" aria-hidden="true">
+              <!-- Outer closed face -->
+              <div class="env-flap-face env-flap-front">
+                <svg viewBox="0 0 440 182" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="envTopFrontGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                      <stop offset="0%" stop-color="#F2B1C1" />
+                      <stop offset="52%" stop-color="#E89BAE" />
+                      <stop offset="100%" stop-color="#DC8399" />
+                    </linearGradient>
+                    <linearGradient id="envTopSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="rgba(255,255,255,0.28)" />
+                      <stop offset="48%" stop-color="rgba(255,255,255,0)" />
+                      <stop offset="100%" stop-color="rgba(130,40,65,0.1)" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0,10 Q0,0 10,0 L430,0 Q440,0 440,10 L236,166 Q220,178 204,166 Z"
+                    fill="url(#envTopFrontGrad)"
+                  />
+                  <path
+                    d="M0,10 Q0,0 10,0 L430,0 Q440,0 440,10 L236,166 Q220,178 204,166 Z"
+                    fill="url(#envTopSheen)"
+                  />
+                  <path
+                    d="M18,11 L209,156 Q220,164 231,156 L422,11"
+                    fill="none"
+                    stroke="rgba(255,244,247,0.56)"
+                    stroke-width="1"
+                    stroke-dasharray="3.5 4.5"
+                  />
+                  <path
+                    d="M6,10 L206,163 Q220,173 234,163 L434,10"
+                    fill="none"
+                    stroke="rgba(166,76,100,0.16)"
+                    stroke-width="1"
+                  />
+                </svg>
+              </div>
+
+              <!-- Inner open face (deeper dusty rose lining) -->
+              <div class="env-flap-face env-flap-back">
+                <svg viewBox="0 0 440 182" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="envTopBackGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                      <stop offset="0%" stop-color="#BA5873" />
+                      <stop offset="100%" stop-color="#DB7E98" />
+                    </linearGradient>
+                    <pattern id="liningStripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                      <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(255,232,238,0.12)" stroke-width="2" />
+                    </pattern>
+                  </defs>
+                  <path
+                    d="M0,0 L440,0 L236,166 Q220,178 204,166 Z"
+                    fill="url(#envTopBackGrad)"
+                  />
+                  <path
+                    d="M12,4 L428,4 L233,157 Q220,167 207,157 Z"
+                    fill="url(#liningStripe)"
+                  />
+                  <path
+                    d="M18,6 L209,156 Q220,164 231,156 L422,6"
+                    fill="none"
+                    stroke="rgba(244,213,221,0.34)"
+                    stroke-width="0.9"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Interactive Crimson Wax Seal -->
+            <button
+              type="button"
+              class="wax-seal"
+              id="waxSealBtn"
+              aria-label="Open Ammu's 4-month anniversary letter"
+              aria-expanded="false"
+              aria-controls="letterOverlay"
+            >
+              <span class="wax-seal-pulse" aria-hidden="true"></span>
+              <svg class="wax-seal-svg" viewBox="0 0 96 96" aria-hidden="true">
+                <defs>
+                  <radialGradient id="waxOuterGrad" cx="34%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#D43A55" />
+                    <stop offset="38%" stop-color="#B92540" />
+                    <stop offset="76%" stop-color="#96182F" />
+                    <stop offset="100%" stop-color="#701022" />
+                  </radialGradient>
+                  <radialGradient id="waxInnerWell" cx="62%" cy="68%" r="68%">
+                    <stop offset="0%" stop-color="#C82D49" />
+                    <stop offset="56%" stop-color="#9E1B32" />
+                    <stop offset="100%" stop-color="#741123" />
+                  </radialGradient>
+                  <linearGradient id="waxGloss" x1="20%" y1="5%" x2="72%" y2="62%">
+                    <stop offset="0%" stop-color="rgba(255,228,234,0.68)" />
+                    <stop offset="45%" stop-color="rgba(255,200,212,0.12)" />
+                    <stop offset="100%" stop-color="rgba(255,200,212,0)" />
+                  </linearGradient>
+                  <linearGradient id="heartBevel" x1="30%" y1="20%" x2="75%" y2="85%">
+                    <stop offset="0%" stop-color="#E76A82" />
+                    <stop offset="45%" stop-color="#B82540" />
+                    <stop offset="100%" stop-color="#6F0F21" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Organic poured-wax scalloped outer rim -->
+                <path
+                  d="M48,5.5 C54.8,4.6 60.2,9.2 66.2,11.6 C72.5,14.1 79.4,15.8 83.2,21.5 C86.9,27.1 86.4,34.1 88.2,40.4 C90,46.9 92.6,53.2 89.4,59.4 C86.3,65.4 81.8,70.2 77.5,75.4 C72.9,80.9 67.4,86.1 60.5,87.8 C53.7,89.5 46.8,88.6 39.8,89 C32.6,89.4 25.1,87.6 19.8,82.6 C14.6,77.7 13,70.1 9.5,63.9 C6.1,57.8 4.4,50.8 6.5,43.9 C8.5,37.4 11.4,31.3 14.9,25.5 C18.5,19.4 22.9,13.6 29.4,10.7 C35.5,7.9 41.6,6.4 48,5.5 Z"
+                  fill="url(#waxOuterGrad)"
+                />
+                <!-- Subtle rim highlight -->
+                <path
+                  d="M21,24 C29,13 47,8 62,14"
+                  fill="none"
+                  stroke="rgba(255,212,222,0.42)"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <!-- Inner stamped recess -->
+                <circle cx="48" cy="48" r="29.5" fill="url(#waxInnerWell)" stroke="rgba(85,10,24,0.42)" stroke-width="1.6" />
+                <circle cx="48" cy="48" r="26.5" fill="none" stroke="rgba(255,198,210,0.22)" stroke-width="0.9" />
+
+                <!-- Embossed heart icon with highlight & shadow offset -->
+                <path
+                  d="M48,64.8 C48,64.8 31.6,54.4 31.6,43.2 C31.6,37.7 35.8,33.6 41,33.6 C44.2,33.6 46.8,35.4 48,38.1 C49.2,35.4 51.8,33.6 55,33.6 C60.2,33.6 64.4,37.7 64.4,43.2 C64.4,54.4 48,64.8 48,64.8 Z"
+                  fill="rgba(72,8,20,0.52)"
+                  transform="translate(0, 1.3)"
+                />
+                <path
+                  d="M48,64.8 C48,64.8 31.6,54.4 31.6,43.2 C31.6,37.7 35.8,33.6 41,33.6 C44.2,33.6 46.8,35.4 48,38.1 C49.2,35.4 51.8,33.6 55,33.6 C60.2,33.6 64.4,37.7 64.4,43.2 C64.4,54.4 48,64.8 48,64.8 Z"
+                  fill="url(#heartBevel)"
+                  stroke="rgba(255,214,224,0.34)"
+                  stroke-width="0.9"
+                />
+
+                <!-- Glossy specular arc -->
+                <ellipse
+                  cx="36"
+                  cy="28"
+                  rx="16"
+                  ry="8.5"
+                  transform="rotate(-28 36 28)"
+                  fill="url(#waxGloss)"
+                />
+                <circle cx="29.5" cy="34.5" r="2.1" fill="rgba(255,236,241,0.45)" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="tap-prompt" id="tapPrompt">
+      <span class="tap-prompt-dot" aria-hidden="true"></span>
+      Tap the seal to open
+    </p>
+  </main>
+
+  <!-- Opened Reading View (Modal / Card) -->
+  <div
+    class="letter-overlay"
+    id="letterOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="letterDialogTitle"
+    aria-hidden="true"
+  >
+    <div class="letter-scroll-wrap" id="letterScrollWrap">
+      <article class="letter-card" id="letterCard">
+        <div class="letter-inner-frame" aria-hidden="true"></div>
+
+        <div class="letter-spread">
+          <!-- Keepsake Polaroid Column -->
+          <aside class="polaroid-column">
+            <button
+              type="button"
+              class="polaroid"
+              id="polaroidBtn"
+              aria-label="Enlarge photo of us"
+            >
+              <span class="polaroid-tape" aria-hidden="true"></span>
+              <span class="polaroid-frame">
+                <img
+                  src="./assets/us.jpg"
+                  alt="A keepsake photo of us together"
+                  class="polaroid-img"
+                  id="polaroidImg"
+                  decoding="async"
+                />
+                <span class="polaroid-fallback" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M12 20.4S4 15.2 4 9.2C4 6.6 6 4.6 8.5 4.6c1.5 0 2.8.8 3.5 2 .7-1.2 2-2 3.5-2C18 4.6 20 6.6 20 9.2c0 6-8 11.2-8 11.2Z" />
+                  </svg>
+                  <span class="polaroid-fallback-text">place your photo at<br /><code>assets/us.jpg</code></span>
+                </span>
+              </span>
+              <span class="polaroid-caption">us, always <span class="caption-heart" aria-hidden="true">♡</span></span>
+              <span class="polaroid-zoom-hint" aria-hidden="true">tap to zoom</span>
+            </button>
+
+            <p class="polaroid-stamp" aria-hidden="true">KEEPSAKE NO. 04</p>
+          </aside>
+
+          <!-- Warm Ivory Linen Letter Column -->
+          <div class="letter-column">
+            <header class="letter-header">
+              <p class="letter-meta">3:00 AM • 4 MONTHS • ALWAYS</p>
+              <h2 class="letter-title" id="letterDialogTitle">For Ammu</h2>
+              <div class="letter-ornament" aria-hidden="true">
+                <span class="ornament-line"></span>
+                <svg class="ornament-heart" viewBox="0 0 18 16" fill="currentColor">
+                  <path d="M9 14.8S1.6 10.2 1.6 5.1C1.6 2.8 3.4 1 5.6 1c1.4 0 2.7.8 3.4 2 .7-1.2 2-2 3.4-2 2.2 0 4 1.8 4 4.1 0 5.1-7.4 9.7-7.4 9.7Z" />
+                </svg>
+                <span class="ornament-line"></span>
+              </div>
+            </header>
+
+            <!-- CRITICAL: Exact verbatim letter content preserved character-for-character -->
+            <div class="letter-body" id="letterBody"><p>hey ammu,</p><p>happy 4 months baby. im so sorrry im late in wishing u this.. espacially since around 3 am is literally our time, the exact moment we agreed to be each others. u deserved to hear this right on time and i messed that up too, im realy sorry for making u wait.</p><p>honestly im just sitting here feeling so heavy thinking about everything ive put u throgh in just 4 months. it realy kills me knowing im the reason we broke up so many times. u never deserved any of that pain or hurting bcoz of me. i hate that i kept dissapointing u over and over again and pushed u to a point where u started loosing feelings for me. u trusted me with ur heart and i should have protected it so much better than i did.</p><p>please just know that i love u so much ammu, as a whole, with evrything that i have in me. i love every single thing about u. i love ur personality, how cute and childish u can be, it literally makes my whole world brighter even on my worst days. and at the same time ur so strong and smart, i honestly admire u so much. even when u get a little short tempered sometimes i still love that side of u too.. bcoz its real and its completely u.</p><p>i know saying sorry cant erase all the hurt or undo the times i let u down. im not asking u to just forget how i made u feel.. i just want u to know that im realy sorry from the bottom of my heart and i never want to loose u. my only wish is still the same, i just want us to be together for the rest of our lives.. ur stuck with me forever now.</p><p>happy 4 months ammu. i love u more than anything.<br />muahhhhhhhhh<br />hug u tight aff </p><p class="letter-signature">only yours and always yours,<br />aadu (adil)</p></div>
+
+            <footer class="letter-footer">
+              <div class="letter-footer-divider" aria-hidden="true"></div>
+              <button type="button" class="reseal-btn" id="resealBtn">
+                <svg class="reseal-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
+                  <path d="M3 5.5 10 10.8 17 5.5" />
+                </svg>
+                <span>Close &amp; Reseal</span>
+              </button>
+            </footer>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Photo Zoom Lightbox -->
+  <div
+    class="lightbox"
+    id="photoLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Zoomed keepsake photo"
+    aria-hidden="true"
+  >
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo view">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+      </svg>
+    </button>
+    <div class="lightbox-polaroid" id="lightboxPolaroid">
+      <img src="./assets/us.jpg" alt="A keepsake photo of us together" class="lightbox-img" id="lightboxImg" />
+      <p class="lightbox-caption">us, always <span class="caption-heart" aria-hidden="true">♡</span></p>
+    </div>
+  </div>
+
+  <!-- Particle Layers (Pointer-Events None, GPU-only) -->
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
