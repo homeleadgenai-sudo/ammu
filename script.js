@@ -21,6 +21,15 @@
   const lightboxClose = document.getElementById("lightboxClose");
   const lightboxImg = document.getElementById("lightboxImg");
   const fxLayer = document.getElementById("fxLayer");
+  const envelopeCarousel = document.getElementById("envelopeCarousel");
+  const carouselSlides = envelopeCarousel
+    ? Array.from(envelopeCarousel.querySelectorAll(".carousel-slide"))
+    : [];
+  const carouselDots = Array.from(document.querySelectorAll(".carousel-dot"));
+  const tapPrompt = document.getElementById("tapPrompt");
+  const tapPromptText = document.getElementById("tapPromptText");
+  const envelope5 = document.getElementById("envelope5");
+  const waxSealBtn5 = document.getElementById("waxSealBtn5");
 
   // Preferences
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -442,6 +451,116 @@
     },
     { passive: true }
   );
+
+  // ==========================================================================
+  // Scrollable Monthly Envelope Carousel & Locked Month 5 Feedback
+  // ==========================================================================
+  let activeSlideIndex = 0;
+  let scrollRaf = null;
+  let lockFeedbackTimer = null;
+
+  const setActiveSlide = (index) => {
+    const clamped = Math.max(0, Math.min(carouselSlides.length - 1, index));
+    if (clamped === activeSlideIndex) return;
+    activeSlideIndex = clamped;
+
+    carouselDots.forEach((dot, i) => {
+      const isCurrent = i === clamped;
+      dot.classList.toggle("is-active", isCurrent);
+      if (isCurrent) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+    });
+
+    if (tapPrompt && tapPromptText) {
+      const isLockedSlide = carouselSlides[clamped]?.classList.contains("is-locked");
+      tapPrompt.classList.toggle("is-locked-hint", Boolean(isLockedSlide));
+      tapPromptText.textContent = isLockedSlide
+        ? "Locked until Month 5"
+        : "Tap the seal to open";
+    }
+  };
+
+  if (envelopeCarousel && carouselSlides.length > 0) {
+    const syncSlideFromScroll = () => {
+      scrollRaf = null;
+      const carouselRect = envelopeCarousel.getBoundingClientRect();
+      const centerX = carouselRect.left + carouselRect.width / 2;
+      let closestIdx = 0;
+      let closestDist = Infinity;
+
+      carouselSlides.forEach((slide, idx) => {
+        const rect = slide.getBoundingClientRect();
+        const dist = Math.abs(rect.left + rect.width / 2 - centerX);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIdx = idx;
+        }
+      });
+
+      setActiveSlide(closestIdx);
+    };
+
+    envelopeCarousel.addEventListener(
+      "scroll",
+      () => {
+        if (scrollRaf === null) {
+          scrollRaf = window.requestAnimationFrame(syncSlideFromScroll);
+        }
+      },
+      { passive: true }
+    );
+
+    carouselDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        if (state !== "sealed") return;
+        const targetIndex = Number(dot.dataset.target);
+        const targetSlide = carouselSlides[targetIndex];
+        if (!targetSlide) return;
+        targetSlide.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          inline: "center",
+          block: "nearest"
+        });
+      });
+    });
+  }
+
+  if (waxSealBtn5 && envelope5) {
+    waxSealBtn5.addEventListener("click", () => {
+      if (envelopeCarousel && activeSlideIndex !== 1) {
+        carouselSlides[1]?.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          inline: "center",
+          block: "nearest"
+        });
+      }
+
+      if (!prefersReducedMotion) {
+        envelope5.classList.remove("is-shaking");
+        // Force reflow so rapid taps replay the shake
+        void envelope5.offsetWidth;
+        envelope5.classList.add("is-shaking");
+      }
+
+      if (tapPromptText) {
+        tapPromptText.textContent = "Locked until Month 5 — opens soon ♡";
+        if (lockFeedbackTimer) window.clearTimeout(lockFeedbackTimer);
+        lockFeedbackTimer = window.setTimeout(() => {
+          lockFeedbackTimer = null;
+          if (carouselSlides[activeSlideIndex]?.classList.contains("is-locked")) {
+            tapPromptText.textContent = "Locked until Month 5";
+          }
+        }, 2200);
+      }
+    });
+
+    envelope5.addEventListener("animationend", () => {
+      envelope5.classList.remove("is-shaking");
+    });
+  }
 
   window.addEventListener(
     "pointerdown",
